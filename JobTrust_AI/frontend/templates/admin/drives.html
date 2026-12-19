@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% from '_macros.html' import csrf %}{% block content %}<h4>Placement Drives</h4>
+<div class="card p-3 mb-3"><form method="post" class="row g-2">{{ csrf() }}<div class="col-md-3"><input class="form-control" name="title" placeholder="Drive title" required></div>
+<div class="col-md-3"><select class="form-select" name="company_id"><option value="">Company (optional)</option>{% for c in companies %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></div>
+<div class="col-md-2"><input class="form-control" type="date" name="drive_date" required></div><div class="col-md-2"><input class="form-control" name="venue" placeholder="Venue"></div>
+<div class="col-md-2"><button class="btn btn-primary w-100">Create</button></div><div class="col-12"><input class="form-control" name="description" placeholder="Description / eligibility"></div></form></div>
+<div class="card p-2 table-responsive"><table class="table"><thead><tr><th>Title</th><th>Company</th><th>Date</th><th>Venue</th><th>Details</th></tr></thead><tbody>
+{% for d in drives %}<tr><td>{{ d.title }}</td><td>{{ d.company.name if d.company else '-' }}</td><td>{{ d.drive_date }}</td><td>{{ d.venue }}</td><td>{{ d.description }}</td></tr>{% else %}<tr><td colspan="5" class="text-muted">No drives.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block content %}<h4>My Interviews</h4><div class="table-responsive card p-2"><table class="table"><thead><tr><th>Job</th><th>When</th><th>Mode</th><th>Where / Link</th><th>Notes</th></tr></thead><tbody>
+{% for i in rows %}<tr><td>{{ i.application.job.title }}</td><td>{{ i.scheduled_at.strftime('%d %b %Y %H:%M') }}</td><td>{{ i.mode }}</td><td>{{ i.location_or_link }}</td><td>{{ i.notes }}</td></tr>{% else %}<tr><td colspan="5" class="text-muted">No interviews scheduled.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

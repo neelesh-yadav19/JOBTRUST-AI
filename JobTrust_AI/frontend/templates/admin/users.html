@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% from '_macros.html' import csrf %}{% block content %}
+<h4>Users</h4><div class="mb-2"><a href="?role=">All</a> | <a href="?role=student">Students</a> | <a href="?role=recruiter">Recruiters</a></div>
+<div class="card p-2 table-responsive"><table class="table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Active</th><th></th></tr></thead><tbody>
+{% for u in users %}<tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td><td>{{ u.created_at.strftime('%d %b %Y') }}</td><td>{{ 'Yes' if u.is_active else 'No' }}</td>
+<td><form method="post" action="{{ url_for('admin.toggle_user', uid=u.id) }}">{{ csrf() }}<button class="btn btn-sm btn-outline-{{ 'danger' if u.is_active else 'success' }}">{{ 'Disable' if u.is_active else 'Enable' }}</button></form></td></tr>{% endfor %}</tbody></table></div>{% endblock %}

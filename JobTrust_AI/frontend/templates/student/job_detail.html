@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% from '_macros.html' import risk, badge, csrf %}{% block content %}
+<div class="card p-4"><div class="d-flex justify-content-between"><h4>{{ job.title }}</h4>{{ risk(job) }}</div>
+<div class="text-muted mb-3">{{ job.company.name }} · {{ job.location or 'N/A' }} · {{ job.job_type }} · {{ job.salary or 'Salary not disclosed' }}</div>
+<p style="white-space:pre-wrap">{{ job.description }}</p>
+{% if job.requirements %}<h6>Required skills</h6><p>{% for s in gap.matched %}<span class="badge text-bg-success">{{ s }}</span> {% endfor %}{% for s in gap.missing %}<span class="badge text-bg-danger">{{ s }}</span> {% endfor %}</p>
+<p class="small">Your skill match: <b>{{ gap.match }}%</b></p>{% for t in gap.suggestions %}<div class="small text-muted">• {{ t }}</div>{% endfor %}{% endif %}
+<hr>{% if applied %}<div>Already applied: {{ badge(applied.status) }}</div>{% else %}<form method="post" action="{{ url_for('student.apply', job_id=job.id) }}">{{ csrf() }}<button class="btn btn-primary">Apply Now</button></form>{% endif %}
+<p class="small text-muted mt-3 mb-0">Never pay any fee to apply. Report suspicious jobs to your TPO.</p></div>{% endblock %}

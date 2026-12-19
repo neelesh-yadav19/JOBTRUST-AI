@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% from '_macros.html' import badge, csrf %}{% block content %}
+<h4>Applications – {{ job.title }}</h4><div class="card p-2 table-responsive"><table class="table"><thead><tr><th>Student</th><th>CGPA</th><th>Skill match</th><th>Status</th><th>Resume</th><th>Actions</th></tr></thead><tbody>
+{% for a in apps %}<tr><td>{{ a.student.user.name }}<div class="small text-muted">{{ a.student.college }}</div></td><td>{{ a.student.cgpa or '-' }}</td><td>{{ a.match_score }}%</td><td>{{ badge(a.status) }}</td>
+<td>{% if a.resume %}<a href="{{ url_for('student.resume_file', rid=a.resume_id) }}">PDF</a>{% endif %}</td>
+<td><form class="d-inline" method="post" action="{{ url_for('recruiter.set_status', app_id=a.id) }}">{{ csrf() }}
+<button name="status" value="shortlisted" class="btn btn-sm btn-outline-info">Shortlist</button>
+<button name="status" value="selected" class="btn btn-sm btn-outline-success">Select</button>
+<button name="status" value="rejected" class="btn btn-sm btn-outline-danger">Reject</button></form>
+<button class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#i{{ a.id }}">Interview</button>
+<div class="collapse mt-2" id="i{{ a.id }}"><form method="post" action="{{ url_for('recruiter.schedule', app_id=a.id) }}">{{ csrf() }}
+<input class="form-control form-control-sm mb-1" type="datetime-local" name="scheduled_at" required>
+<select class="form-select form-select-sm mb-1" name="mode"><option>online</option><option>offline</option></select>
+<input class="form-control form-control-sm mb-1" name="location" placeholder="Meeting link / venue"><input class="form-control form-control-sm mb-1" name="notes" placeholder="Notes"><button class="btn btn-sm btn-primary">Schedule</button></form></div></td></tr>
+{% else %}<tr><td colspan="6" class="text-muted">No applications yet.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

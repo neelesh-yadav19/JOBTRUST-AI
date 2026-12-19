@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% from '_macros.html' import csrf %}{% block content %}
+<h4>Post a Job / Internship</h4><div class="card p-4"><form method="post">{{ csrf() }}<div class="row g-3">
+<div class="col-md-8"><label class="form-label">Title *</label><input class="form-control" name="title" value="{{ form.get('title','') }}" required></div>
+<div class="col-md-4"><label class="form-label">Type</label><select class="form-select" name="job_type"><option value="job">Job</option><option value="internship" {{ 'selected' if form.get('job_type')=='internship' }}>Internship</option></select></div>
+<div class="col-md-4"><label class="form-label">Location</label><input class="form-control" name="location" value="{{ form.get('location','') }}"></div>
+<div class="col-md-4"><label class="form-label">Salary / Stipend</label><input class="form-control" name="salary" value="{{ form.get('salary','') }}"></div>
+<div class="col-md-4"><label class="form-label">Contact email (company domain)</label><input class="form-control" name="contact_email" value="{{ form.get('contact_email', current_user.email) }}"></div>
+<div class="col-12"><label class="form-label">Required skills (comma separated)</label><input class="form-control" name="requirements" value="{{ form.get('requirements','') }}" placeholder="python, sql, flask"></div>
+<div class="col-12"><label class="form-label">Description *</label><textarea class="form-control" rows="7" name="description" required>{{ form.get('description','') }}</textarea></div></div>
+<div class="form-text">Every job is risk-scanned and must be approved by the TPO/Admin. Never ask candidates for fees.</div>
+<button class="btn btn-primary mt-3">Submit for approval</button></form></div>{% endblock %}

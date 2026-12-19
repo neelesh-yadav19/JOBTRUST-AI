@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% from '_macros.html' import badge, csrf %}{% block content %}
+<h4>{{ c.name }} {{ badge(c.verification_status) }}</h4><div class="row g-3"><div class="col-md-5"><div class="card p-3"><div><b>Website:</b> {{ c.website }}</div><div><b>Domain:</b> {{ c.domain }}</div>
+<div><b>Recruiter:</b> {{ rec.user.name ~ ' (' ~ rec.user.email ~ ')' if rec else 'none' }}</div><div><b>Industry:</b> {{ c.industry or '-' }}</div><p class="mt-2">{{ c.description }}</p>
+<form method="post" class="d-grid gap-2">{{ csrf() }}<button name="action" value="run_checks" class="btn btn-outline-primary">Run automated checks</button>
+<button name="action" value="verify" class="btn btn-success">Approve / Verify</button><button name="action" value="reject" class="btn btn-danger">Reject</button></form>
+<div class="small text-muted mt-2">Automated checks are evidence only. The final decision is yours.</div></div></div>
+<div class="col-md-7"><div class="card p-3"><h6>Verification checks</h6>{% for k in checks %}<div class="d-flex justify-content-between border-bottom py-2"><div><b>{{ k.check_type }}</b><div class="small text-muted">{{ k.details }}</div></div>{{ badge(k.result) }}</div>{% else %}<p class="text-muted">Run the checks to see results.</p>{% endfor %}</div></div></div>{% endblock %}

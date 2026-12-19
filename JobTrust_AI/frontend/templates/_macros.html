@@ -1,0 +1,8 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% macro badge(v) %}
+{% set c = {'approved':'success','verified':'success','selected':'success','Low':'success','pass':'success',
+ 'pending':'warning','applied':'secondary','warn':'warning','Medium':'warning','shortlisted':'info','info':'info',
+ 'rejected':'danger','High':'danger','fail':'danger','closed':'dark'} %}
+<span class="badge text-bg-{{ c.get(v,'secondary') }}">{{ v }}</span>
+{% endmacro %}
+{% macro risk(job) %}<span class="badge text-bg-{{ {'Low':'success','Medium':'warning','High':'danger'}.get(job.risk_level,'secondary') }}">Risk: {{ job.risk_level }} ({{ job.risk_score }})</span>{% endmacro %}

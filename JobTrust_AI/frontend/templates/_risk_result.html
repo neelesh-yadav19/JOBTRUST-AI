@@ -1,0 +1,7 @@
+{% set col = {'Low':'success','Medium':'warning','High':'danger'}[result.risk_level] %}
+<div class="card p-4 mt-3"><div class="d-flex justify-content-between align-items-center"><h5 class="mb-0">Risk score: {{ result.risk_score }}/100</h5><span class="badge text-bg-{{ col }} fs-6">{{ result.risk_level }} risk</span></div>
+<div class="progress risk-meter my-3"><div class="progress-bar bg-{{ col }}" style="width:{{ result.risk_score }}%">{{ result.risk_score }}</div></div>
+<p class="fw-semibold">{{ result.verdict }}</p>
+<div class="small text-muted mb-2">Rule score: {{ result.rule_score }} · ML text score: {{ result.ml_score if result.ml_score is not none else 'n/a' }} · Model: {{ result.model_version }}</div>
+{% for s in result.signals %}<div class="p-2 mb-2 bg-light signal-{{ s.severity }}"><b class="text-uppercase small">{{ s.severity }}</b> — {{ s.message }}</div>{% else %}<p class="text-success">No specific warning signs detected.</p>{% endfor %}
+<div class="alert alert-secondary small mb-0 mt-2"><i class="bi bi-info-circle"></i> {{ result.disclaimer }}</div></div>

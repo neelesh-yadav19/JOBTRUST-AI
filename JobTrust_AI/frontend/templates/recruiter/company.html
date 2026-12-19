@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% from '_macros.html' import badge, csrf %}{% block content %}
+<h4>Company Profile {{ badge(c.verification_status) }}</h4><div class="card p-4"><form method="post">{{ csrf() }}<div class="row g-3">
+<div class="col-md-6"><label class="form-label">Company name</label><input class="form-control" name="name" value="{{ c.name }}" required></div>
+<div class="col-md-6"><label class="form-label">Website</label><input class="form-control" name="website" value="{{ c.website or '' }}"></div>
+<div class="col-md-6"><label class="form-label">Industry</label><input class="form-control" name="industry" value="{{ c.industry or '' }}"></div>
+<div class="col-md-6"><label class="form-label">Contact phone</label><input class="form-control" name="phone" value="{{ r.phone or '' }}"></div>
+<div class="col-12"><label class="form-label">About company</label><textarea class="form-control" rows="4" name="description">{{ c.description or '' }}</textarea></div></div>
+<button class="btn btn-primary mt-3">Save</button></form></div>{% endblock %}

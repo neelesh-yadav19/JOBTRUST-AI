@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}{% from '_macros.html' import csrf %}
+<h4>Check a Suspicious Job / Internship Ad</h4><div class="card p-4"><form method="post">{{ csrf() }}<div class="row g-3">
+<div class="col-md-6"><label class="form-label">Job title</label><input class="form-control" name="title" value="{{ form.get('title','') }}"></div>
+<div class="col-md-6"><label class="form-label">Company name</label><input class="form-control" name="company" value="{{ form.get('company','') }}"></div>
+<div class="col-md-6"><label class="form-label">Recruiter email</label><input class="form-control" name="email" value="{{ form.get('email','') }}"></div>
+<div class="col-md-6"><label class="form-label">Company website</label><input class="form-control" name="website" value="{{ form.get('website','') }}"></div>
+<div class="col-12"><label class="form-label">Paste the full advertisement *</label><textarea class="form-control" rows="7" name="description" required>{{ form.get('description','') }}</textarea></div></div>
+<button class="btn btn-danger mt-3"><i class="bi bi-search"></i> Analyse</button> <a href="{{ url_for('student.my_checks') }}" class="btn btn-link">My past checks</a></form></div>
+{% if result %}{% include '_risk_result.html' %}{% endif %}{% endblock %}

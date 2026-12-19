@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% from '_macros.html' import badge %}{% block content %}<h4>Fraud Detection Reports</h4>
+<div class="row g-3 mb-3"><div class="col-md-3"><div class="card p-3 text-center"><div class="stat">{{ s.analyses }}</div>Analyses run</div></div><div class="col-md-3"><div class="card p-3 text-center"><div class="stat">{{ s.suspicious_jobs }}</div>Medium/High jobs</div></div><div class="col-md-3"><div class="card p-3 text-center"><div class="stat">{{ s.high_risk_jobs }}</div>High-risk jobs</div></div></div>
+<div class="card p-2 table-responsive"><table class="table"><thead><tr><th>Date</th><th>By</th><th>Text</th><th>Score</th><th>Level</th><th>Job</th><th>Reviewed</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.created_at.strftime('%d %b %H:%M') }}</td><td>{{ r.user.name if r.user else '-' }}</td><td>{{ r.input_text[:70] }}...</td><td>{{ r.risk_score }}</td><td>{{ badge(r.risk_level) }}</td>
+<td>{% if r.job_id %}<a href="{{ url_for('admin.job_review', jid=r.job_id) }}">#{{ r.job_id }}</a>{% endif %}</td><td>{{ 'Yes' if r.reviewed else 'No' }}</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

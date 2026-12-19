@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}{% from '_macros.html' import csrf %}
+<div class="card p-4"><h4>My Profile</h4><form method="post">{{ csrf() }}<div class="row g-3">
+<div class="col-md-6"><label class="form-label">Name</label><input class="form-control" name="name" value="{{ current_user.name }}"></div>
+<div class="col-md-6"><label class="form-label">College</label><input class="form-control" name="college" value="{{ s.college or '' }}"></div>
+<div class="col-md-3"><label class="form-label">Branch</label><input class="form-control" name="branch" value="{{ s.branch or '' }}"></div>
+<div class="col-md-3"><label class="form-label">CGPA</label><input class="form-control" name="cgpa" value="{{ s.cgpa or '' }}"></div>
+<div class="col-md-3"><label class="form-label">Graduation year</label><input class="form-control" name="graduation_year" value="{{ s.graduation_year or '' }}"></div>
+<div class="col-md-3"><label class="form-label">Phone</label><input class="form-control" name="phone" value="{{ s.phone or '' }}"></div>
+<div class="col-12"><label class="form-label">Skills (comma separated)</label><input class="form-control" name="skills" value="{{ s.skills or '' }}"></div>
+<div class="col-12"><label class="form-label">Education details</label><textarea class="form-control" rows="3" name="education">{{ s.education or '' }}</textarea></div>
+</div><button class="btn btn-primary mt-3">Save</button></form></div>{% endblock %}

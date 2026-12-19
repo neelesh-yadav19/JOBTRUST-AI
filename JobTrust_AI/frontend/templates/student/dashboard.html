@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% from '_macros.html' import badge, risk %}{% block content %}
+<h4>Welcome, {{ current_user.name }}</h4>
+{% if not has_resume %}<div class="alert alert-info">Upload your resume to start applying. <a href="{{ url_for('student.resume') }}">Upload now</a></div>{% endif %}
+<div class="row g-3 my-1">{% for k,v in counts.items() %}<div class="col-6 col-md-3"><div class="card p-3 text-center"><div class="stat">{{ v }}</div><div class="text-muted text-capitalize">{{ k }}</div></div></div>{% endfor %}</div>
+<div class="row g-3 mt-1"><div class="col-md-7"><div class="card p-3"><h6>Latest verified jobs</h6>
+{% for j in jobs %}<div class="d-flex justify-content-between border-bottom py-2"><div><a href="{{ url_for('student.job_detail', job_id=j.id) }}">{{ j.title }}</a><div class="small text-muted">{{ j.company.name }} · {{ j.job_type }}</div></div>{{ risk(j) }}</div>{% else %}<p class="text-muted">No jobs yet.</p>{% endfor %}</div></div>
+<div class="col-md-5"><div class="card p-3"><h6>Recent applications</h6>{% for a in apps %}<div class="d-flex justify-content-between py-1"><span>{{ a.job.title }}</span>{{ badge(a.status) }}</div>{% else %}<p class="text-muted">None yet.</p>{% endfor %}
+<hr><a class="btn btn-outline-danger btn-sm" href="{{ url_for('student.check_job') }}"><i class="bi bi-shield-exclamation"></i> Check a suspicious job ad</a>
+<div class="small mt-2">Unread notifications: {{ unread }}</div></div></div></div>{% endblock %}

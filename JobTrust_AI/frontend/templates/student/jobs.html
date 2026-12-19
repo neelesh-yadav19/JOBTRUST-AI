@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% from '_macros.html' import risk %}{% block content %}
+<h4>Browse Jobs & Internships</h4>
+<form class="row g-2 my-2"><div class="col-md-5"><input class="form-control" name="q" value="{{ q }}" placeholder="Search title, skill, company, location"></div>
+<div class="col-md-3"><select class="form-select" name="type"><option value="">All types</option><option value="job" {{ 'selected' if jt=='job' }}>Jobs</option><option value="internship" {{ 'selected' if jt=='internship' }}>Internships</option></select></div>
+<div class="col-md-2 pt-2"><div class="form-check"><input class="form-check-input" type="checkbox" name="safe" value="1" id="sf" {{ 'checked' if safe }}><label class="form-check-label" for="sf">Low risk only</label></div></div>
+<div class="col-md-2"><button class="btn btn-primary w-100">Search</button></div></form>
+<div class="row g-3">{% for j in jobs %}<div class="col-md-6"><div class="card p-3 h-100"><div class="d-flex justify-content-between"><h6><a href="{{ url_for('student.job_detail', job_id=j.id) }}">{{ j.title }}</a></h6>{{ risk(j) }}</div>
+<div class="small text-muted">{{ j.company.name }} <i class="bi bi-patch-check-fill text-success" title="Verified company"></i> · {{ j.location or 'N/A' }} · {{ j.job_type }} · {{ j.salary or 'Not disclosed' }}</div>
+<p class="small mt-2">{{ j.description[:160] }}...</p></div></div>{% else %}<p class="text-muted">No matching jobs.</p>{% endfor %}</div>{% endblock %}

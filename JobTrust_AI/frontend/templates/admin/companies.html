@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% from '_macros.html' import badge %}{% block content %}<h4>Companies</h4><div class="card p-2 table-responsive"><table class="table"><thead><tr><th>Name</th><th>Website</th><th>Status</th><th>Jobs</th><th></th></tr></thead><tbody>
+{% for c in companies %}<tr><td>{{ c.name }}</td><td>{{ c.website }}</td><td>{{ badge(c.verification_status) }}</td><td>{{ c.jobs|length }}</td><td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.company_detail', cid=c.id) }}">Review</a></td></tr>{% endfor %}</tbody></table></div>{% endblock %}

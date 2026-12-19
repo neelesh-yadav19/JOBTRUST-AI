@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}{% from '_macros.html' import csrf %}
+<h4>Resume Analysis</h4><div class="card p-4 mb-3"><form method="post" enctype="multipart/form-data">{{ csrf() }}
+<label class="form-label">Upload PDF resume (max 5 MB, text-based PDF)</label><div class="input-group"><input class="form-control" type="file" name="resume" accept="application/pdf" required><button class="btn btn-primary">Upload & Analyse</button></div></form></div>
+{% for r in resumes %}<div class="card p-3 mb-2"><div class="d-flex justify-content-between"><b>{{ r.original_name }}</b><a href="{{ url_for('student.resume_file', rid=r.id) }}" class="small">Download</a></div>
+<div class="small text-muted">{{ r.created_at.strftime('%d %b %Y %H:%M') }} · Education: {{ r.education or 'not detected' }} · Experience: {{ r.experience_years }} yrs</div>
+<div class="mt-2">{% for s in r.skills.split(',') if s %}<span class="badge text-bg-primary">{{ s }}</span> {% else %}<span class="text-muted small">No known skills detected.</span>{% endfor %}</div></div>{% endfor %}
+{% if gaps %}<h5 class="mt-4">Best matching jobs & skill gaps</h5><div class="table-responsive card p-2"><table class="table"><thead><tr><th>Job</th><th>Match</th><th>Missing skills</th></tr></thead><tbody>
+{% for j,g in gaps %}<tr><td><a href="{{ url_for('student.job_detail', job_id=j.id) }}">{{ j.title }}</a></td><td>{{ g.match }}%</td><td>{{ g.missing|join(', ') or '—' }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}{% endblock %}
