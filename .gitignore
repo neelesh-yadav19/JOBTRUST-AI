@@ -1,0 +1,28 @@
+
+.vscode/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Generated files
+instance/
+uploads/
+reports/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
