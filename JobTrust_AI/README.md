@@ -59,3 +59,8 @@ Done (working, tested): auth, 3 dashboards, jobs/applications, approvals, drives
 company verification checks + admin workflow, PDF resume analysis & skill gap, analytics + CSV reports.
 Still to produce for submission: SRS, ER/DFD/architecture diagrams, project report, PPT, BERT (advanced), deployment on Render/PythonAnywhere.
 Ask for these phase by phase.
+
+## Application Screenshots
+
+### Admin / TPO Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
